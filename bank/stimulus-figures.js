@@ -1,4 +1,4 @@
-// Pag-unawa sa Sarili at Lipunan stimuli v4.1.1
+// Pag-unawa sa Sarili at Lipunan stimuli v4.1.3
 // The same drawing commands serve the question, review, print and offline PDF.
 globalThis.ls5Figures = (() => {
   const teal = '#125658', blue = '#214868', sea = '#e5f4fc', mint = '#e3f5ec';
