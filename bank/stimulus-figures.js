@@ -1,4 +1,4 @@
-// Pag-unawa sa Sarili at Lipunan stimuli v4.1.3
+// Pag-unawa sa Sarili at Lipunan stimuli v4.2.0
 // The same drawing commands serve the question, review, print and offline PDF.
 globalThis.ls5Figures = (() => {
   const teal = '#125658', blue = '#214868', sea = '#e5f4fc', mint = '#e3f5ec';
@@ -533,4 +533,68 @@ globalThis.ls5Figures = (() => {
       })],
     ['LS5-ELEM-088', location(true)]
   ]);
+})();
+
+// Original Elementary LS5 Pag-unawa sa Sarili at Lipunan classroom samples for Set D.
+(function(){
+const descriptions={
+  "91": "Kard ng kasapi. Pangalan ay Lira. Hilig ang pakikinig sa radyo. Pangarap ang maging guro. Blangko ang patlang na “Kakayahan”.",
+  "92": "Tala ni Nestor. Noong bata pa siya, sinasamahan siya ng ate sa pagbili. Sa unang buwan sa ALS, gumawa siya ng sariling listahan ng bibilhin. Ngayon, siya na ang namimili at sumusuri ng sukli nang mag-isa.",
+  "94": "Tala ni Iko sa dalawang pagsubok. Pagkuha ng sukat ng tela nang mag-isa, tama sa una at tama sa ikalawa. Paggupit ayon sa padron, may gabay sa una at may gabay sa ikalawa.",
+  "99": "May ₱900 ang pamilya para sa linggo. Tinatayang gastos sa pagkain ₱600, pamasahe sa pag-aaral ₱200, tubig ₱100 at palamuti sa sala ₱150. Walang dagdag na pondo.",
+  "101": "Paggunita sa mga ninuno. Ang pamilya Reyes at pamilya Cruz ay kapwa nagtitipon tuwing Nobyembre sa bulwagan ng barangay. Sama-samang tumitingin sa lumang larawan ang mga Reyes at nakikinig sa kuwento ng lola ang mga Cruz.",
+  "106": "Patakaran sa palengke. Panatilihing maluwag ang pasilyo. Bago ang patakaran, sa limang pagbisita tuwing alas-otso ng umaga, apat na beses may harang sa pasilyo. Pagkatapos, sa limang pagbisita sa parehong oras, isang beses may harang.",
+  "113": "Dalawang pangyayari. Noong 1898 sa Kawit, Cavite, ipinahayag ang kalayaan ng Pilipinas. Noong 1899 sa Malolos, Bulacan, pinasinayaan ang Unang Republika ng Pilipinas.",
+  "117": "May isang kompyuter para sa dalawang mag-aaral. Oras ni Lina mula 2:00 hanggang 2:30 ng hapon. Oras ni Omar mula 2:30 hanggang 3:00 ng hapon. Kapwa kailangang magsumite ngayong araw. Puwedeng humiling ng dagdag na oras sa tagapangasiwa."
+},ink='#173651',teal='#08685d',mint='#d7f0e7',white='#ffffff',gold='#fac55e',rust='#8c4226'
+function add(n,height,title,paint){
+globalThis.ls5Figures.set('LS5-ELEM-'+String(n).padStart(3,'0'),{width:320,height,description:descriptions[n],draw(g){
+ const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+ const T=(s,x,y,z=15,b=false,c=ink)=>g.label(s,x,y,z,b,c)
+ const F=(pts,fill)=>g.path(pts,{fill,closed:true})
+ B(0,0,320,height,'#e9f4f9');B(0,0,320,35,ink);T(title,12,23,16,true,white);T('HALIMBAWA',230,22,12,true,gold)
+ const R=(y,cols,rows,h=36)=>rows.forEach((row,i)=>row.forEach((v,j)=>{
+ B(cols[j],y+i*h,cols[j+1]-cols[j]-2,h-2,i?white:mint)
+ v.split('/').forEach((s,l)=>T(s,cols[j]+7,y+i*h+(v.includes('/')?h/2-4+l*18:h/2+5),15,!i,i?ink:teal))
+ }))
+ const dot=(x,y,r,c)=>F(Array.from({length:64},(_,k)=>[x+r*Math.cos(k*Math.PI/32),y+r*Math.sin(k*Math.PI/32)]),c)
+ paint(B,T,F,R,dot,g)
+}})
+}
+add(91,211,'Kard ng kasapi',(B,T,F,R)=>{
+ R(46,[9,122,313],[['Pangalan','Lira'],['Hilig','Makinig sa radyo'],['Pangarap','Maging guro'],['Kakayahan','']],38)
+ B(132,188,162,1,ink)
+})
+add(92,260,'Tala ni Nestor',(B,T,F,R,dot)=>{
+ B(9,45,302,205);B(26,59,3,158,teal)
+ const data=[['Noong bata pa ako','Kasama ko si Ate sa pamimili.'],['Unang buwan ko sa ALS','Gumawa ako ng sarili kong','listahan ng bibilhin.'],['Ngayon','Mag-isa na akong namimili at','sinusuri ko ang sukli.']]
+ data.forEach(([title,...lines],i)=>{let y=[67,123,196][i];dot(27,y-6,7,teal);T(title,46,y,16,true,teal);lines.forEach((s,j)=>T(s,46,y+22+19*j,16))})
+})
+add(94,202,'Pagsasanay ni Iko',(B,T,F,R)=>{
+ R(47,[8,119,216,314],[['Gawain','Unang/subok','Ikalawang/subok'],['Pagsukat ng/tela mag-isa','Tama','Tama'],['Paggupit sa/padron','May gabay','May gabay']],48)
+})
+add(99,259,'Badyet sa isang linggo',(B,T,F,R)=>{
+ B(9,45,302,35,teal);T('Pondo ng pamilya',18,68,17,true,white);T('₱900',214,68,17,true,white)
+ R(86,[9,222,313],[['Gastos','Halaga'],['Pagkain','₱600'],['Pamasahe sa pag-aaral','₱200'],['Tubig','₱100'],['Palamuti sa sala','₱150']],28)
+ T('Walang dagdag na pondo.',15,246)
+})
+add(101,231,'Paggunita sa mga ninuno',(B,T,F,R)=>{
+ R(45,[7,75,192,315],[['Tala','Reyes','Cruz'],['Buwan','Nobyembre','Nobyembre'],['Lugar','Bulwagan ng/barangay','Bulwagan ng/barangay'],['Gawain','Pagtingin sa/lumang retrato','Pakikinig sa/kuwento ni Lola']],44)
+})
+add(106,241,'Pasilyo ng palengke',(B,T,F,R)=>{
+ B(9,44,302,55);T('Patakaran',18,65,16,true,teal);T('Panatilihing maluwag ang pasilyo.',18,87,16)
+ T('Oras ng pagbisita: 8 ng umaga',15,122,16,true)
+ R(134,[8,168,234,314],[['Pagbisita','Bago','Matapos'],['Lahat','5','5'],['May harang','4','1']],32)
+})
+add(113,222,'Pagbuo ng bansa',(B,T,F,R,dot)=>{
+ B(9,45,302,167);B(26,66,3,86,teal)
+ for(const [y,year,town,a,b] of [[69,'1898','Kawit, Cavite','Ipinahayag ang kalayaan','ng Pilipinas.'],[152,'1899','Malolos, Bulacan','Pinasinayaan ang Unang','Republika ng Pilipinas.']]){
+ dot(27,y-5,7,teal);T(year+'  •  '+town,46,y,16,true,teal);T(a,46,y+23,16);T(b,46,y+44,16)}
+})
+add(117,248,'Gamit ng kompyuter',(B,T,F,R)=>{
+ T('Iisang kompyuter • Ngayong hapon',13,60,16,true)
+ R(72,[9,124,313],[['Gagamit','Oras'],['Lina','2:00 hanggang 2:30'],['Omar','2:30 hanggang 3:00']],32)
+ B(9,175,302,64);T('Parehong magsusumite ngayon.',16,193,15,true)
+ T('Maaaring humiling ng dagdag na',16,214);T('oras sa tagapangasiwa.',16,232)
+})
 })();
